@@ -1,6 +1,5 @@
-package com.example.mydatasiswa.uicontroller
+package com.example.mydatasiswa.view
 
-import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.CenterAlignedTopAppBar
