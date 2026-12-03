@@ -1,5 +1,16 @@
 package com.example.mydatasiswa.viewmodel
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.mydatasiswa.repositori.RepositoryDataSiswa
+import com.example.mydatasiswa.uicontroller.route.DestinasiDetail
+import kotlinx.coroutines.launch
+import retrofit2.Response
+
 class EditViewModel(savedStateHandle: SavedStateHandle, private val repositoryDataSiswa: RepositoryDataSiswa): ViewModel() {
 
     var uiStateSiswa by mutableStateOf(UIStateSiswa())
@@ -20,7 +31,6 @@ class EditViewModel(savedStateHandle: SavedStateHandle, private val repositoryDa
                 detailSiswa = detailSiswa,
                 isEntryValid = validasiInput(uiState = detailSiswa))
     }
-}
 
     private fun validasiInput(uiState: DetailSiswa = uiStateSiswa.detailSiswa ): Boolean {
         return with(uiState) {
